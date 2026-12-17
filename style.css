@@ -1,33 +1,27 @@
 .turtle-badge {
-    width: 46px !important;
-    height: 46px !important;
-    min-width: 46px !important;
-    max-width: 46px !important;
-
-    border-radius: 14px;
-    background: linear-gradient(135deg, #163d28, #0b2417);
-    border: 2px solid var(--accent-lime);
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    overflow: hidden !important;
-    flex-shrink: 0;
-    box-sizing: border-box;
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  max-width: 46px;
+  min-height: 46px;
+  max-height: 46px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-sizing: border-box;
 }
 
-.turtle-badge img.logo-karumbe {
-    display: block !important;
-    width: 32px !important;
-    height: 32px !important;
-    min-width: 32px !important;
-    max-width: 32px !important;
-    min-height: 32px !important;
-    max-height: 32px !important;
-
-    object-fit: contain !important;
-    flex: 0 0 32px !important;
-    margin: 0 !important;
-    padding: 0 !important;
+.turtle-badge img.logo-karumbe,
+.logo-karumbe {
+  display: block;
+  width: 32px;
+  height: 32px;
+  max-width: 32px;
+  max-height: 32px;
+  object-fit: contain;
+  margin: 0;
+  padding: 0;
 }
