@@ -1645,3 +1645,82 @@ textarea:focus-visible {
 .rodape-linha1 {
   font-weight: 600;
 }
+.nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.nav-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.97);
+}
+
+/* Cor de cada botão pelo argumento do switchTab */
+.nav-btn[onclick*="trilha"] {
+  background-color: #dcfce7;
+  border-color: #86efac;
+  color: #14532d;
+}
+
+.nav-btn[onclick*="conjugador"] {
+  background-color: #ffedd5;
+  border-color: #fdba74;
+  color: #7c2d12;
+}
+
+.nav-btn[onclick*="vocabulario"] {
+  background-color: #f3e8ff;
+  border-color: #d8b4fe;
+  color: #581c87;
+}
+
+.nav-btn[onclick*="glossario"] {
+  background-color: #fef9c3;
+  border-color: #fde047;
+  color: #713f12;
+}
+
+.nav-btn[onclick*="painel"] {
+  background-color: #e0f2fe;
+  border-color: #7dd3fc;
+  color: #0c4a6e;
+}
+
+.nav-btn[onclick*="gerador-frases"] {
+  background-color: #fce7f3;
+  border-color: #f9a8d4;
+  color: #831843;
+}
+
+/* Destaque quando a aba está ativa */
+.nav-btn.active {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+/* Badge interno (50 Verbos / A-Y) */
+.nav-badge-new {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.8);
+  color: inherit;
+}
