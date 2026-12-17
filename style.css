@@ -73,23 +73,23 @@ header {
 }
 
 .turtle-badge {
-  width: 52px;
-  height: 52px;
-  min-width: 52px;
-  max-width: 52px;
-  min-height: 52px;
-  max-height: 52px;
-  border-radius: 14px;
+  width: 72px;
+  height: 72px;
+  min-width: 72px;
+  max-width: 72px;
+  min-height: 72px;
+  max-height: 72px;
+  border-radius: 18px;
   background: linear-gradient(145deg, #e7f1fa, #f5f8fc);
   border: 1.5px solid #b9cfe2;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4px;
+  padding: 2px;
   overflow: hidden;
   flex-shrink: 0;
   box-sizing: border-box;
-  box-shadow: 0 2px 8px rgba(29, 53, 82, 0.08);
+  box-shadow: 0 3px 10px rgba(29, 53, 82, 0.1);
 }
 
 .turtle-badge img.logo-karumbe {
@@ -99,10 +99,11 @@ header {
   max-width: 100%;
   max-height: 100%;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: 15px;
   margin: 0;
   padding: 0;
 }
+
 
 .brand-text h1 {
   font-size: 1.25rem;
