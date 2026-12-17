@@ -1627,3 +1627,21 @@ textarea:focus-visible {
     transition-duration: 0.01ms;
   }
 }
+.rodape-app {
+  width: 100%;
+  text-align: center;
+  padding: 20px 16px;
+  margin-top: auto; /* ajuda a empurrar para o final se o container for flex/coluna */
+  font-family: sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+.rodape-app p {
+  margin: 0;
+}
+
+.rodape-linha1 {
+  font-weight: 600;
+}
