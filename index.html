@@ -2218,39 +2218,53 @@ function escapeRegExp(text) {
 }
 
 function highlightPositionInWord(word) {
-  const lower = word.toLowerCase();
+  const lower = String(word || "").toLowerCase();
   const sorted = POSITION_MARKERS.slice().sort((a, b) => b.length - a.length);
   for (const marker of sorted) {
     const idx = lower.lastIndexOf(marker);
-    if (idx > 0 && idx + marker.length >= lower.length - 2) {
+    // Só destaca se o marcador estiver no final da palavra e houver uma base antes dele
+    if (idx > 0 && idx + marker.length >= lower.length - 1) {
       const before = word.slice(0, idx);
       const target = word.slice(idx, idx + marker.length);
       const after = word.slice(idx + marker.length);
-      return `${escapeHtml(before)}<span class="position-highlight">${escapeHtml(target)}</span>${escapeHtml(after)}`;
+      return {
+        matched: true,
+        html: `${escapeHtml(before)}<span class="position-highlight">${escapeHtml(target)}</span>${escapeHtml(after)}`
+      };
     }
   }
-  return escapeHtml(word);
+  return { matched: false, html: escapeHtml(word) };
 }
 
 function renderPositionLearningFeedback(q, isCorrect) {
-  const term = q.term || "";
-  const ans = q.ans || "";
-  const nhCandidate = /^[A-Za-zÀ-ÿ'’\-]+(?:\s+[A-Za-zÀ-ÿ'’\-]+){0,2}$/.test(term) && !/\s/.test(term)
-    ? term
-    : (/^[A-Za-zÀ-ÿ'’\-]+$/.test(ans) ? ans : term);
-  const hasMarker = POSITION_MARKERS.some(m => nhCandidate.toLowerCase().includes(m));
-  if (!hasMarker && !/posposi|lugar|direç|destino|tempo|companhia|meio|atrás|frente/i.test(q.q + " " + ans)) {
+  const textToCheck = `${q.q || ""} ${q.tip || ""}`;
+  // Só exibe se a pergunta for explicitamente sobre pós-posição / marca de relação
+  const isPositionQuestion = /pós-?posi|posposi|marca de rela|posição, direção|sufixo de lugar|destino ou tempo/i.test(textToCheck);
+  if (!isPositionQuestion) {
     return "";
   }
-  const highlighted = nhCandidate ? highlightPositionInWord(nhCandidate) : escapeHtml(ans);
+
+  const term = q.term || "";
+  const ans = q.ans || "";
+  const nhCandidate = /^[A-Za-zÀ-ÿ'’\-]+$/.test(term)
+    ? term
+    : (/^[A-Za-zÀ-ÿ'’\-]+$/.test(ans) ? ans : term);
+
+  const highlight = highlightPositionInWord(nhCandidate);
+  // Se não houver um marcador real destacado, não mostra o bloco genérico
+  if (!highlight.matched) {
+    return "";
+  }
+
   return `
     <div class="position-learning-feedback">
       <strong>${isCorrect ? "Como essa forma se estrutura:" : "Observe a estrutura e o sentido:"}</strong>
-      <div class="position-full-form">Palavra completa: ${highlighted || escapeHtml(ans)} — <span>${escapeHtml(ans)}</span></div>
+      <div class="position-full-form">Palavra completa: ${highlight.html} — <span>${escapeHtml(ans)}</span></div>
       <div>A parte destacada funciona como marca de relação (posição, direção, tempo ou companhia) ligada à base da palavra.</div>
     </div>
   `;
 }
+
 
 let activeLesson = null;
 let qIndex = 0;
