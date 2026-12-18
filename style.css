@@ -1724,6 +1724,7 @@ textarea:focus-visible {
   background-color: rgba(255, 255, 255, 0.8);
   color: inherit;
 }
+
 <style>
   .options-grid {
     display: grid;
@@ -1738,31 +1739,39 @@ textarea:focus-visible {
     padding: 14px 16px;
     text-align: left;
     font-size: 1rem;
+    font-weight: 500;
     border-radius: 10px;
-    border: 2px solid #3a4a3a;
-    background: #1f2b1f;
-    color: #ffffff;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
     cursor: pointer;
     transition: all 0.15s ease;
   }
 
   .option-btn:hover {
-    border-color: #9be15d;
+    border-color: #2e7d32;
+    background: #f1f8e9;
   }
 
   .option-btn.selected {
-    border-color: #9be15d;
-    background: #2b3f2b;
+    border-color: #2e7d32;
+    background: #dcedc8;
+    color: #1b5e20;
+    font-weight: 600;
   }
 
   .option-btn.correct {
-    border-color: #4caf50;
-    background: #1e3d21;
+    border-color: #2e7d32;
+    background: #c8e6c9;
+    color: #1b5e20;
+    font-weight: 600;
   }
 
   .option-btn.wrong {
-    border-color: #e53935;
-    background: #421f1f;
+    border-color: #c62828;
+    background: #ffcdd2;
+    color: #b71c1c;
+    font-weight: 600;
   }
 
   .question-prompt {
