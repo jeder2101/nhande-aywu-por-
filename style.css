@@ -1724,3 +1724,56 @@ textarea:focus-visible {
   background-color: rgba(255, 255, 255, 0.8);
   color: inherit;
 }
+<style>
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 18px 0;
+  }
+
+  .option-btn {
+    display: block;
+    width: 100%;
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 1rem;
+    border-radius: 10px;
+    border: 2px solid #3a4a3a;
+    background: #1f2b1f;
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .option-btn:hover {
+    border-color: #9be15d;
+  }
+
+  .option-btn.selected {
+    border-color: #9be15d;
+    background: #2b3f2b;
+  }
+
+  .option-btn.correct {
+    border-color: #4caf50;
+    background: #1e3d21;
+  }
+
+  .option-btn.wrong {
+    border-color: #e53935;
+    background: #421f1f;
+  }
+
+  .question-prompt {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 14px 0 6px;
+  }
+
+  .question-sub {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    margin-bottom: 12px;
+  }
+</style>
